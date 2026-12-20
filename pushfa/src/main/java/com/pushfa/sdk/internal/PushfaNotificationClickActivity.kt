@@ -94,8 +94,11 @@ internal class PushfaNotificationClickActivity : Activity() {
             clickAckUrl: String?,
             targetUrl: String?,
             actionId: String,
+            identity: String? = null,
         ): PendingIntent {
             val intent = Intent(context, PushfaNotificationClickActivity::class.java).apply {
+                if (identity != null) data = Uri.Builder().scheme("pushfa-live")
+                    .authority(context.packageName).appendPath(identity).appendPath(actionId).build()
                 putExtra(Pushfa.EXTRA_NOTIFICATION_ID, notificationId)
                 putExtra(EXTRA_CLICK_ACK_URL, clickAckUrl)
                 putExtra(Pushfa.EXTRA_TARGET_URL, targetUrl)

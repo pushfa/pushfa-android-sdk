@@ -1,5 +1,31 @@
 # Changelog
 
+## 3.0.0
+
+- Add custom Live Notifications using RemoteViews and Canvas on API 23+.
+- Support optional `design.dismiss_on_tap` for active Live Notifications.
+  A body tap keeps the card visible by default. Dismissing it does not
+  stop the activity or prevent a later update from showing it again.
+- Render two or three independently styled columns and two lines next to
+  a variable photo. Keep text visible when the photo is unavailable.
+- Draw Iranian license plates alongside the driver photo and name, with
+  a text fallback for other formats.
+- Render a route with a direction-aware car or custom emoji and destination
+  marker using the existing progress value, without downloading an image.
+- Keep added time such as 90+3 in reading order in RTL live scores.
+- Show a compact or expanded scoreboard with circular team flags, scores,
+  a trophy and match time. Keep team names and scores if a flag is missing.
+- Add flight details with a gate banner and three-stage order tracking with
+  optional product photos. Stage changes follow the supplied progress value.
+- Verify signed, service-bound live snapshots and ignore late revisions. Normal
+  and Lite messages retain their existing contract, token and click handling.
+- Accept Live Notification operations from Pushfa's server only. The SDK
+  clears local templates and notifications from earlier preview builds.
+- Preserve clocks across partial updates and render timer placeholders in
+  seconds. Prevent a delayed expiry from cancelling a newer notification on
+  API 23–25.
+- No promoted Live Updates, additional polling, or second messaging service.
+
 ## 2.1.0
 
 Based on 2.0.4; the public API and request flow are unchanged except for:

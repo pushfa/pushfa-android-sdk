@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<TextView xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/pushfa_live_item"
+    android:layout_width="match_parent"
+    android:layout_height="24dp"
+    android:gravity="center|center_vertical" android:singleLine="true"
+    android:ellipsize="end" android:includeFontPadding="false" />

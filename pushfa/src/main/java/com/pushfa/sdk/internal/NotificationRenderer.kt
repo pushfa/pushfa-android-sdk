@@ -95,7 +95,7 @@ internal object NotificationRenderer {
         }
     }
 
-    private fun createChannel(context: Context, config: PushfaConfig) {
+    internal fun createChannel(context: Context, config: PushfaConfig) {
         if (Build.VERSION.SDK_INT < Build.VERSION_CODES.O) return
         val manager = context.getSystemService(Context.NOTIFICATION_SERVICE) as NotificationManager
         if (manager.getNotificationChannel(config.notificationChannelId) != null) return

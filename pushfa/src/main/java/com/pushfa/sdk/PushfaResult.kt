@@ -6,6 +6,8 @@ class PushfaException(
     cause: Throwable? = null,
 ) : Exception(message, cause)
 
+// Preserve the public copy() that host apps received in SDK 2.x.
+@ExposedCopyVisibility
 data class PushfaResult<T> internal constructor(
     val value: T? = null,
     val error: PushfaException? = null,

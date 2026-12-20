@@ -1,3 +1,4 @@
 -keep class com.pushfa.sdk.PushfaFirebaseMessagingService { *; }
 -keep class com.pushfa.sdk.internal.PushfaNotificationClickActivity { *; }
+-keep class com.pushfa.sdk.internal.LiveExpiryWorker { *; }
 -keep class com.pushfa.sdk.internal.PushfaReportWorker { *; }

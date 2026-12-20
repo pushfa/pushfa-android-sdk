@@ -3,6 +3,7 @@ package com.pushfa.sdk
 import com.google.firebase.messaging.RemoteMessage
 import org.json.JSONArray
 import org.json.JSONObject
+import java.util.Collections
 
 data class PushfaNotificationAction(
     val id: String,
@@ -30,7 +31,8 @@ data class PushfaMessage(
         fun from(remoteMessage: RemoteMessage): PushfaMessage? = from(remoteMessage.data, remoteMessage.notification)
 
         fun from(data: Map<String, String>, notification: RemoteMessage.Notification? = null): PushfaMessage? {
-            val id = data["id"]?.takeIf { it.isNotBlank() } ?: return null
+            val id = (data["id"] ?: data["pushfa_live_id"]?.takeIf { "pushfa_live" in data })
+                ?.takeIf { it.isNotBlank() } ?: return null
             val title = data["title"] ?: notification?.title.orEmpty()
             val actions = parseActions(data)
 
@@ -48,7 +50,7 @@ data class PushfaMessage(
                 silent = data["silent"].equals("true", ignoreCase = true),
                 additionalData = parseObject(data["additional_data"]),
                 actions = actions,
-                rawData = data.toMap(),
+                rawData = Collections.unmodifiableMap(data.toMap()),
             )
         }
 

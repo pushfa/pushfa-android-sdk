@@ -1,0 +1,95 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:id="@+id/pushfa_live_delivery"
+    android:orientation="vertical">
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="horizontal"
+        android:gravity="center_vertical">
+        <ImageView
+            android:id="@+id/pushfa_live_bag"
+            android:layout_width="24dp"
+            android:layout_height="24dp"
+            android:src="@drawable/pushfa_live_bag" />
+        <LinearLayout
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="6dp"
+            android:layout_weight="7"
+            android:orientation="vertical">
+            <TextView
+                android:id="@+id/pushfa_live_order_title"
+                android:layout_width="match_parent"
+                android:layout_height="24dp"
+                android:textStyle="bold"
+                android:textSize="14sp"
+                android:gravity="center_vertical|start"
+                android:singleLine="true"
+                android:ellipsize="end"
+                android:includeFontPadding="false" />
+            <TextView
+                android:id="@+id/pushfa_live_order_detail"
+                android:layout_width="match_parent"
+                android:layout_height="20dp"
+                android:textSize="11sp"
+                android:gravity="center_vertical|start"
+                android:singleLine="true"
+                android:ellipsize="end"
+                android:includeFontPadding="false" />
+        </LinearLayout>
+        <LinearLayout
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="3"
+            android:gravity="center_horizontal"
+            android:orientation="vertical">
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="24dp"
+                android:gravity="center"
+                android:orientation="horizontal">
+                <ImageView
+                    android:id="@+id/pushfa_live_product_1"
+                    android:layout_width="23dp"
+                    android:layout_height="23dp"
+                    android:visibility="gone" />
+                <ImageView
+                    android:id="@+id/pushfa_live_product_2"
+                    android:layout_width="23dp"
+                    android:layout_height="23dp"
+                    android:visibility="gone" android:layout_marginStart="-4dp" />
+                <ImageView
+                    android:id="@+id/pushfa_live_product_3"
+                    android:layout_width="23dp"
+                    android:layout_height="23dp"
+                    android:visibility="gone" android:layout_marginStart="-4dp" />
+                <TextView
+                    android:id="@+id/pushfa_live_products"
+                    android:layout_width="match_parent"
+                    android:layout_height="24dp"
+                    android:textSize="15sp"
+                    android:gravity="center_vertical|center"
+                    android:singleLine="true"
+                    android:ellipsize="end"
+                    android:includeFontPadding="false" />
+            </LinearLayout>
+            <TextView
+                android:id="@+id/pushfa_live_count_label"
+                android:layout_width="match_parent"
+                android:layout_height="20dp"
+                android:textSize="11sp"
+                android:gravity="center_vertical|center"
+                android:singleLine="true"
+                android:ellipsize="end"
+                android:includeFontPadding="false" />
+        </LinearLayout>
+    </LinearLayout>
+    <ImageView
+        android:id="@+id/pushfa_live_timeline"
+        android:layout_width="match_parent"
+        android:layout_height="24dp"
+        android:scaleType="fitXY" />
+</LinearLayout>

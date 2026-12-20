@@ -31,6 +31,7 @@ import java.util.concurrent.TimeUnit
 
 object Pushfa {
     const val VERSION = PushfaSdkInfo.VERSION
+
     const val DEFAULT_PERMISSION_REQUEST_CODE = 7402
     const val EXTRA_TARGET_URL = "com.pushfa.sdk.extra.TARGET_URL"
     const val EXTRA_NOTIFICATION_ID = "com.pushfa.sdk.extra.NOTIFICATION_ID"
@@ -56,6 +57,7 @@ object Pushfa {
         storage = localStorage
 
         execute(callback) {
+            runCatching { PushfaLive.cleanStorage(context, config) }
             val subscriberId = ensureSubscriberBlocking()
             if (config.autoRegister && areNotificationsEnabled(context)) {
                 registerFirebaseTokenBlocking(subscriberId)
@@ -262,7 +264,7 @@ object Pushfa {
      */
     @JvmStatic
     fun handleMessage(context: Context, remoteMessage: RemoteMessage): Boolean {
-        if (!remoteMessage.data.containsKey("id")) return false
+        if (!remoteMessage.data.containsKey("id") && !remoteMessage.data.containsKey("pushfa_live_id")) return false
         val runtime = runtimeFrom(context) ?: return false
         val message = PushfaMessage.from(remoteMessage) ?: return false
         if (message.rawData["validate_only"].equals("true", ignoreCase = true)) return true
@@ -270,7 +272,7 @@ object Pushfa {
         if (!isSignedForThisDevice(runtime, message.rawData)) return true
         val handledByHost = runCatching { notificationListener?.onNotificationReceived(message) == true }.getOrDefault(false)
         if (!handledByHost && runtime.config.autoDisplayNotifications) {
-            NotificationRenderer.display(context.applicationContext, runtime.config, message)
+            displayVerifiedMessage(context.applicationContext, runtime.config, message)
         }
         return true
     }
@@ -278,10 +280,19 @@ object Pushfa {
     @JvmStatic
     fun displayNotification(context: Context, message: PushfaMessage): Boolean {
         val runtime = runtimeFrom(context) ?: return false
-        if (!isSignedForThisDevice(runtime, message.rawData)) return false
+        val data = message.rawData.toMap()
+        if (!isSignedForThisDevice(runtime, data)) return false
         // Display the signed data itself, never fields edited on the message object.
-        val signedMessage = PushfaMessage.from(message.rawData) ?: return false
-        return NotificationRenderer.display(context.applicationContext, runtime.config, signedMessage)
+        val signedMessage = PushfaMessage.from(data) ?: return false
+        return displayVerifiedMessage(context.applicationContext, runtime.config, signedMessage)
+    }
+
+    private fun displayVerifiedMessage(context: Context, config: PushfaConfig, message: PushfaMessage): Boolean {
+        return if ("pushfa_live" in message.rawData) {
+            PushfaLive.receive(context, config, message)
+        } else {
+            NotificationRenderer.display(context, config, message)
+        }
     }
 
     /** Delegate from an app-owned FirebaseMessagingService.onNewToken(). */
